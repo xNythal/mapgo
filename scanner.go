@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net"
+	"os"
 	"sort"
 	"strconv"
 	"sync"
@@ -47,11 +48,10 @@ func scanPort(target string, port uint16, timeout time.Duration) PortResult {
 		Service: servicesByPort[port],
 	}
 }
-
 func scanPorts(target string, ports []uint16, portSelection string, timeout time.Duration) ScanResult {
 	start := time.Now()
 
-	results := make(chan PortResult)
+	results := make(chan PortResult, len(ports))
 	sem := make(chan struct{}, 100)
 
 	var wg sync.WaitGroup
@@ -66,9 +66,7 @@ func scanPorts(target string, ports []uint16, portSelection string, timeout time
 			result := scanPort(target, port, timeout)
 			<-sem
 
-			if result.State == "open" {
-				results <- result
-			}
+			results <- result
 		}(port)
 	}
 
@@ -84,9 +82,30 @@ func scanPorts(target string, ports []uint16, portSelection string, timeout time
 		Results:  []PortResult{},
 	}
 
+	ticker := time.NewTicker(100 * time.Millisecond)
+	defer ticker.Stop()
+
+	completed := 0
+	open := 0
+
 	for port := range results {
-		result.Results = append(result.Results, port)
+		completed++
+
+		if port.State == "open" {
+			open++
+			result.Results = append(result.Results, port)
+		}
+
+		select {
+		case <-ticker.C:
+			renderProgress(completed, len(ports), open, time.Since(start))
+		default:
+		}
 	}
+
+	renderProgress(completed, len(ports), open, time.Since(start))
+
+	fmt.Fprint(os.Stderr, "\r\033[K")
 
 	sort.Slice(result.Results, func(i, j int) bool {
 		return result.Results[i].Number < result.Results[j].Number
