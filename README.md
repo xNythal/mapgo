@@ -10,6 +10,7 @@ Mapgo scans a target for open TCP ports, identifies services using a bundled por
 - Top 1,024 TCP ports by default, ranked by service frequency
 - Custom single-port and port-range selection
 - Concurrent scanning with a limit of 100 simultaneous connections
+- Live terminal progress bar showing scan completion and open-port count
 - Service-name lookup from the bundled database
 - Plain text, Markdown, and JSON output
 - No external runtime dependencies
@@ -91,6 +92,10 @@ When writing to a file, Mapgo determines the format from its extension:
 - `.json`: structured JSON
 
 Without `-o`, plain-text results are printed to the terminal.
+
+While scanning, Mapgo displays a live progress bar with the number of completed
+ports, elapsed time, and open-port count. The progress display is written to
+the terminal and is cleared when the scan finishes.
 
 ## Notes
 
