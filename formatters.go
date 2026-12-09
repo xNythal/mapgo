@@ -33,8 +33,8 @@ func formatTXT(result ScanResult, includeMetadata bool) string {
 	if len(result.Results) == 0 {
 		output.WriteString("No open ports found.\n")
 	} else {
-		portWidth := len("PORT")
-		stateWidth := len("STATE")
+		portWidth := len("Port")
+		stateWidth := len("State")
 
 		for _, port := range result.Results {
 			if width := len(fmt.Sprint(port.Number)); width > portWidth {
@@ -46,28 +46,26 @@ func formatTXT(result ScanResult, includeMetadata bool) string {
 			}
 		}
 
-		fmt.Fprintf(&output, "%-*s %-*s %s\n",
-			portWidth, "PORT",
-			stateWidth, "STATE",
-			"SERVICE",
+		header := fmt.Sprintf("%-*s %-*s %s",
+			portWidth, "Port",
+			stateWidth, "State",
+			"Service",
 		)
+		fmt.Fprintf(&output, "\033[1m%s\033[0m\n", header)
 
 		for _, port := range result.Results {
 			service := port.Service
-			if service == "" {
-				service = "unknown"
-			}
 
 			fmt.Fprintf(&output, "%-*d %-*s %s\n",
 				portWidth, port.Number,
-				stateWidth, port.State,
+				stateWidth, strings.ToUpper(port.State[:1])+port.State[1:],
 				service,
 			)
 		}
 	}
 
 	fmt.Fprintf(&output, "\nScan completed in %s.\n",
-		result.Duration.Round(time.Millisecond))
+		result.Duration.Round(10*time.Millisecond))
 
 	return output.String()
 }
@@ -97,7 +95,7 @@ func formatMarkdown(result ScanResult) string {
 	}
 
 	fmt.Fprintf(&output, "\n*Scan completed in %s.*\n",
-		result.Duration.Round(time.Millisecond))
+		result.Duration.Round(10*time.Millisecond))
 
 	return output.String()
 }
@@ -113,7 +111,7 @@ func formatJSON(result ScanResult) (string, error) {
 		Target:   result.Target,
 		Protocol: result.Protocol,
 		Ports:    result.Ports,
-		Duration: result.Duration.Round(time.Millisecond).String(),
+		Duration: result.Duration.Round(10 * time.Millisecond).String(),
 		Results:  result.Results,
 	}
 
