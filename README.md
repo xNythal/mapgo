@@ -14,11 +14,15 @@ Mapgo scans a target for open TCP ports, identifies services using a bundled por
 - Plain text, Markdown, and JSON output
 - No external runtime dependencies
 
-## Requirements
+## Running Mapgo
 
-- Go 1.26.11 or later
+You do **not** need Go installed to run Mapgo if you use a prebuilt binary.
 
-## Build
+Download the appropriate binary from the [GitHub Releases](https://github.com/xNythal/mapgo/releases) page and run it. Current automated releases target Linux AMD64.
+
+## Building from source
+
+Building Mapgo yourself requires **Go 1.26.11 or later**.
 
 Clone the repository and build the executable:
 
@@ -27,8 +31,6 @@ git clone https://github.com/xNythal/mapgo.git
 cd mapgo
 go build -o mapgo .
 ```
-
-You can also download a prebuilt binary from the [GitHub Releases](https://github.com/xNythal/mapgo/releases) page. Current automated releases target Linux AMD64.
 
 ## Usage
 
