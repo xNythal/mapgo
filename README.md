@@ -1,0 +1,102 @@
+# Mapgo
+
+A lightweight TCP port scanner written in Go.
+
+Mapgo scans a target for open TCP ports, identifies services using a bundled port-to-service database, and can export results as plain text, Markdown, or JSON.
+
+## Features
+
+- TCP connect scanning
+- Top 1,024 TCP ports by default, ranked by service frequency
+- Custom single-port and port-range selection
+- Concurrent scanning with a limit of 100 simultaneous connections
+- Service-name lookup from the bundled database
+- Plain text, Markdown, and JSON output
+- No external runtime dependencies
+
+## Requirements
+
+- Go 1.26.11 or later
+
+## Build
+
+Clone the repository and build the executable:
+
+```sh
+git clone https://github.com/xNythal/mapgo.git
+cd mapgo
+go build -o mapgo .
+```
+
+You can also download a prebuilt binary from the [GitHub Releases](https://github.com/xNythal/mapgo/releases) page. Current automated releases target Linux AMD64.
+
+## Usage
+
+```text
+mapgo [options] <target>
+```
+
+The target can be an IP address or a hostname.
+
+### Options
+
+| Option | Description |
+| --- | --- |
+| `-p, --ports` | Port to scan or inclusive port range. Defaults to the top 1,024 TCP ports. |
+| `-o, --output` | Write results to a file. The extension selects the output format: `.txt`, `.md`, or `.json`. |
+| `-h, --help` | Show help. |
+
+### Examples
+
+Scan the default top 1,024 TCP ports:
+
+```sh
+mapgo 192.168.1.1
+```
+
+Scan a single port:
+
+```sh
+mapgo -p 443 example.com
+```
+
+Scan an inclusive port range:
+
+```sh
+mapgo -p 1-1024 192.168.1.1
+```
+
+Save results as JSON:
+
+```sh
+mapgo -o results.json example.com
+```
+
+Save results as Markdown:
+
+```sh
+mapgo -p 80-443 -o results.md example.com
+```
+
+## Output
+
+Only open ports are included in the results. Each result contains the port number, its state, and the service name when one is available in the bundled database. Ports without a known service name are reported as `unknown`.
+
+When writing to a file, Mapgo determines the format from its extension:
+
+- `.txt`: plain-text table
+- `.md`: Markdown table
+- `.json`: structured JSON
+
+Without `-o`, plain-text results are printed to the terminal.
+
+## Notes
+
+- Mapgo uses TCP connection attempts; it is not a SYN scanner.
+- A connection timeout is currently set to 500 milliseconds.
+- The default port list is derived from the bundled service database's frequency values. It is not a claim that these ports are guaranteed to be open or relevant on a particular target.
+- Scan only systems you own or have permission to assess.
+
+## License
+
+Mapgo is licensed under the [MIT License](LICENSE).
