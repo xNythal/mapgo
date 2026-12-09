@@ -15,7 +15,8 @@ func main() {
 	flags.SetOutput(os.Stderr)
 
 	output := flags.StringP("output", "o", "", "Output file")
-	ports := flags.StringP("ports", "p", "", "Port range")
+	ports := flags.StringP("ports", "p", "", "Port, inclusive range, or 'all'")
+	topPortCount := flags.IntP("top-ports", "t", 0, "Scan the top N TCP ports")
 
 	flags.Usage = func() {
 		fmt.Fprintln(os.Stderr, "Usage: mapgo [options] <target>")
@@ -34,9 +35,23 @@ func main() {
 
 	target := flags.Arg(0)
 
+	if flags.Changed("ports") && flags.Changed("top-ports") {
+		fmt.Fprintln(os.Stderr, "--ports and --top-ports cannot be used together")
+		os.Exit(2)
+	}
+
+	if flags.Changed("top-ports") && *topPortCount <= 0 {
+		fmt.Fprintln(os.Stderr, "--top-ports must be positive")
+		os.Exit(2)
+	}
+
 	portSelection := *ports
-	if portSelection == "" {
+	if *topPortCount > 0 {
+		portSelection = fmt.Sprintf("Top %d", *topPortCount)
+	} else if portSelection == "" {
 		portSelection = "Top 1024"
+	} else if strings.EqualFold(strings.TrimSpace(portSelection), "all") {
+		portSelection = "All ports"
 	}
 
 	var (
@@ -44,7 +59,9 @@ func main() {
 		err      error
 	)
 
-	if *ports == "" {
+	if *topPortCount > 0 {
+		portList, err = topPorts(*topPortCount)
+	} else if *ports == "" {
 		portList, err = topPorts(1024)
 	} else {
 		portList, err = parsePorts(*ports)

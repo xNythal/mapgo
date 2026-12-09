@@ -17,8 +17,6 @@ Mapgo scans a target for open TCP ports, identifies services using a bundled por
 
 ## Running Mapgo
 
-You do **not** need Go installed to run Mapgo if you use a prebuilt binary.
-
 Download the appropriate binary from the [GitHub Releases](https://github.com/xNythal/mapgo/releases) page and run it. Current automated releases target Linux AMD64.
 
 ## Building from source
@@ -43,11 +41,12 @@ The target can be an IP address or a hostname.
 
 ### Options
 
-| Option | Description |
-| --- | --- |
-| `-p, --ports` | Port to scan or inclusive port range. Defaults to the top 1,024 TCP ports. |
+| Option         | Description                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `-p, --ports`  | Port, inclusive port range, or `all` to scan ports 1–65535.                                  |
+| `-t, --top-ports` | Scan the top N TCP ports ranked by service frequency. Defaults to 1,024. |
 | `-o, --output` | Write results to a file. The extension selects the output format: `.txt`, `.md`, or `.json`. |
-| `-h, --help` | Show help. |
+| `-h, --help`   | Show help.                                                                                   |
 
 ### Examples
 
@@ -69,6 +68,18 @@ Scan an inclusive port range:
 mapgo -p 1-1024 192.168.1.1
 ```
 
+Scan all TCP ports:
+
+```sh
+mapgo -p all 192.168.1.1
+```
+
+Scan the top 2,048 TCP ports:
+
+```sh
+mapgo -t 2048 192.168.1.1
+```
+
 Save results as JSON:
 
 ```sh
@@ -78,7 +89,7 @@ mapgo -o results.json example.com
 Save results as Markdown:
 
 ```sh
-mapgo -p 80-443 -o results.md example.com
+mapgo -o results.md example.com
 ```
 
 ## Output

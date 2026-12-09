@@ -180,49 +180,49 @@
     "frequency": 0.015865
   },
   {
-    "name": "ftp-data",
+    "name": "FTP Data",
     "port": 20,
     "protocol": "tcp",
     "frequency": 0.001079
   },
   {
-    "name": "ftp-data",
+    "name": "FTP Data",
     "port": 20,
     "protocol": "udp",
     "frequency": 0.001878
   },
   {
-    "name": "ftp",
+    "name": "FTP",
     "port": 21,
     "protocol": "tcp",
     "frequency": 0.197667
   },
   {
-    "name": "ftp",
+    "name": "FTP",
     "port": 21,
     "protocol": "udp",
     "frequency": 0.004844
   },
   {
-    "name": "ssh",
+    "name": "SSH",
     "port": 22,
     "protocol": "tcp",
     "frequency": 0.182286
   },
   {
-    "name": "ssh",
+    "name": "SSH",
     "port": 22,
     "protocol": "udp",
     "frequency": 0.003905
   },
   {
-    "name": "telnet",
+    "name": "Telnet",
     "port": 23,
     "protocol": "tcp",
     "frequency": 0.221265
   },
   {
-    "name": "telnet",
+    "name": "Telnet",
     "port": 23,
     "protocol": "udp",
     "frequency": 0.006211
@@ -240,13 +240,13 @@
     "frequency": 0.000329
   },
   {
-    "name": "smtp",
+    "name": "SMTP",
     "port": 25,
     "protocol": "tcp",
     "frequency": 0.131314
   },
   {
-    "name": "smtp",
+    "name": "SMTP",
     "port": 25,
     "protocol": "udp",
     "frequency": 0.001285
@@ -1194,13 +1194,13 @@
     "frequency": 0.000461
   },
   {
-    "name": "pop3",
+    "name": "POP3",
     "port": 110,
     "protocol": "tcp",
     "frequency": 0.077142
   },
   {
-    "name": "pop3",
+    "name": "POP3",
     "port": 110,
     "protocol": "udp",
     "frequency": 0.001104
@@ -1254,13 +1254,13 @@
     "frequency": 0.000362
   },
   {
-    "name": "sftp",
+    "name": "SFTP",
     "port": 115,
     "protocol": "tcp",
     "frequency": 2.5e-05
   },
   {
-    "name": "sftp",
+    "name": "SFTP",
     "port": 115,
     "protocol": "udp",
     "frequency": 0.000346
@@ -4884,13 +4884,13 @@
     "frequency": 0.0043
   },
   {
-    "name": "smtps",
+    "name": "SMTPS",
     "port": 465,
     "protocol": "tcp",
     "frequency": 0.013888
   },
   {
-    "name": "smtps",
+    "name": "SMTPS",
     "port": 465,
     "protocol": "udp",
     "frequency": 0.000527
@@ -6942,7 +6942,7 @@
     "frequency": 0.002083
   },
   {
-    "name": "ldaps",
+    "name": "LDAPS",
     "port": 636,
     "protocol": "udp",
     "frequency": 0.000661
@@ -9528,13 +9528,13 @@
     "frequency": 0.00033
   },
   {
-    "name": "rsync",
+    "name": "Rsync",
     "port": 873,
     "protocol": "tcp",
     "frequency": 0.0034
   },
   {
-    "name": "rsync",
+    "name": "Rsync",
     "port": 873,
     "protocol": "udp",
     "frequency": 0.000661
@@ -10740,13 +10740,13 @@
     "frequency": 0.0
   },
   {
-    "name": "imaps",
+    "name": "IMAPS",
     "port": 993,
     "protocol": "tcp",
     "frequency": 0.027199
   },
   {
-    "name": "imaps",
+    "name": "IMAPS",
     "port": 993,
     "protocol": "udp",
     "frequency": 0.000661
@@ -10764,13 +10764,13 @@
     "frequency": 0.0
   },
   {
-    "name": "pop3s",
+    "name": "POP3S",
     "port": 995,
     "protocol": "tcp",
     "frequency": 0.029921
   },
   {
-    "name": "pop3s",
+    "name": "POP3S",
     "port": 995,
     "protocol": "udp",
     "frequency": 0.000991
@@ -16002,13 +16002,13 @@
     "frequency": 0.00084
   },
   {
-    "name": "ms-sql-s",
+    "name": "MS SQL",
     "port": 1433,
     "protocol": "tcp",
     "frequency": 0.007929
   },
   {
-    "name": "ms-sql-s",
+    "name": "MS SQL",
     "port": 1433,
     "protocol": "udp",
     "frequency": 0.036821
@@ -38250,13 +38250,13 @@
     "frequency": 0.00033
   },
   {
-    "name": "mysql",
+    "name": "MySQL",
     "port": 3306,
     "protocol": "tcp",
     "frequency": 0.04539
   },
   {
-    "name": "mysql",
+    "name": "MySQL",
     "port": 3306,
     "protocol": "udp",
     "frequency": 0.0
@@ -57150,13 +57150,13 @@
     "frequency": 0.0
   },
   {
-    "name": "postgresql",
+    "name": "PostgreSQL",
     "port": 5432,
     "protocol": "tcp",
     "frequency": 0.00409
   },
   {
-    "name": "postgresql",
+    "name": "PostgreSQL",
     "port": 5432,
     "protocol": "udp",
     "frequency": 0.0
@@ -59562,7 +59562,7 @@
     "frequency": 0.000152
   },
   {
-    "name": "vnc",
+    "name": "VNC",
     "port": 5900,
     "protocol": "tcp",
     "frequency": 0.02356
@@ -62268,7 +62268,7 @@
     "frequency": 0.000661
   },
   {
-    "name": "redis",
+    "name": "Redis",
     "port": 6379,
     "protocol": "tcp",
     "frequency": 7.6e-05

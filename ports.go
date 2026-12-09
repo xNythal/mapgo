@@ -7,6 +7,14 @@ import (
 )
 
 func parsePorts(value string) ([]uint16, error) {
+	if strings.EqualFold(strings.TrimSpace(value), "all") {
+		ports := make([]uint16, 0, 65535)
+		for port := 1; port <= 65535; port++ {
+			ports = append(ports, uint16(port))
+		}
+		return ports, nil
+	}
+
 	parts := strings.Split(value, "-")
 
 	if len(parts) > 2 {
