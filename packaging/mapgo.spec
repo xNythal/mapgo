@@ -1,5 +1,5 @@
 Name:           mapgo
-Version:        26.1
+Version:        26.1.1
 Release:        %autorelease
 Summary:        A lightweight TCP port scanner written in Go.
 
