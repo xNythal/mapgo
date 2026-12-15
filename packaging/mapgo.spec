@@ -19,7 +19,7 @@ Mapgo scans a target for open TCP ports, identifies services using a bundled por
 {{{ git_repo_setup_macro }}}
 
 %build
-go build -trimpath -ldflags="-s -w" -o mapgo .
+go build -mod=vendor -trimpath -ldflags="-s -w" -o mapgo .
 
 %install
 install -Dpm0755 mapgo %{buildroot}%{_bindir}/mapgo
