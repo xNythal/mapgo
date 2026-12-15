@@ -19,7 +19,7 @@ Mapgo scans a target for open TCP ports, identifies services using a bundled por
 
 ### Fedora
 
-Mapgo is available through the [Nythal COPR repository](https://copr.fedorainfracloud.org/coprs/nythal/mango/).
+Mapgo is available through the [Mango COPR repository](https://copr.fedorainfracloud.org/coprs/nythal/mango/).
 
 Enable the repository and install Mapgo:
 
