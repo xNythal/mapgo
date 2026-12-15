@@ -41,12 +41,12 @@ The target can be an IP address or a hostname.
 
 ### Options
 
-| Option         | Description                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------------- |
-| `-p, --ports`  | Port, inclusive port range, or `all` to scan ports 1–65535.                                  |
-| `-t, --top-ports` | Scan the top N TCP ports ranked by service frequency. Defaults to 1,024. |
-| `-o, --output` | Write results to a file. The extension selects the output format: `.txt`, `.md`, or `.json`. |
-| `-h, --help`   | Show help.                                                                                   |
+| Option            | Description                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `-p, --ports`     | Port, inclusive port range, or `all` to scan ports 1–65535.                                  |
+| `-t, --top-ports` | Scan the top N TCP ports ranked by service frequency. Defaults to 1,024.                     |
+| `-o, --output`    | Write results to a file. The extension selects the output format: `.txt`, `.md`, or `.json`. |
+| `-h, --help`      | Show help.                                                                                   |
 
 ### Examples
 
@@ -114,7 +114,3 @@ the terminal and is cleared when the scan finishes.
 - A connection timeout is currently set to 500 milliseconds.
 - The default port list is derived from the bundled service database's frequency values. It is not a claim that these ports are guaranteed to be open or relevant on a particular target.
 - Scan only systems you own or have permission to assess.
-
-## License
-
-Mapgo is licensed under the [MIT License](LICENSE).
