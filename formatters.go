@@ -55,6 +55,9 @@ func formatTXT(result ScanResult, includeMetadata bool) string {
 
 		for _, port := range result.Results {
 			service := port.Service
+			if service == "" {
+				service = "unknown"
+			}
 
 			fmt.Fprintf(&output, "%-*d %-*s %s\n",
 				portWidth, port.Number,
