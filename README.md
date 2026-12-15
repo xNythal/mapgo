@@ -15,9 +15,34 @@ Mapgo scans a target for open TCP ports, identifies services using a bundled por
 - Plain text, Markdown, and JSON output
 - No external runtime dependencies
 
-## Running Mapgo
+## Installation
 
-Download the appropriate binary from the [GitHub Releases](https://github.com/xNythal/mapgo/releases) page and run it. Current automated releases target Linux AMD64.
+### Fedora
+
+Mapgo is available through the [Nythal COPR repository](https://copr.fedorainfracloud.org/coprs/nythal/mango/).
+
+Enable the repository and install Mapgo:
+
+```sh
+sudo dnf copr enable nythal/mango
+sudo dnf install mapgo
+```
+
+Update Mapgo along with your other packages:
+
+```sh
+sudo dnf upgrade
+```
+
+### Other distributions
+
+For distributions not covered by the COPR repository, install Mapgo with Go:
+
+```sh
+go install github.com/xNythal/mapgo@latest
+```
+
+Make sure your Go binary directory (usually `$(go env GOPATH)/bin`) is in your `PATH`.
 
 ## Building from source
 
